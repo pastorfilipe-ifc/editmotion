@@ -1,0 +1,6 @@
+faster-whisper==1.2.1
+numpy
+pillow
+opencv-python-headless
+# optional OCR for measuring reference captions:
+# rapidocr==3.10.1
