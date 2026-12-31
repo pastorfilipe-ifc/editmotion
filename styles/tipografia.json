@@ -1,0 +1,30 @@
+{
+  "name": "tipografia",
+  "font": {
+    "file": "Montserrat-ExtraBold.ttf",
+    "family": "Montserrat ExtraBold",
+    "uppercase": true
+  },
+  "caption": {
+    "size_pct": 6.4,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD60A",
+    "outline_color": "#000000",
+    "outline_pct": 0.35,
+    "words_per_page": 1,
+    "max_lines": 1,
+    "center_y_pct": 52
+  },
+  "emphasis": {
+    "enabled": false
+  },
+  "rhythm": {
+    "target_cuts_per_minute": 28,
+    "punch_in_zoom": 1.18,
+    "min_scene_s": 0.9
+  },
+  "transition": {
+    "type": "flash",
+    "ms": 100
+  }
+}

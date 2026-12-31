@@ -1,0 +1,30 @@
+{
+  "name": "claro",
+  "font": {
+    "file": "Poppins-Bold.ttf",
+    "family": "Poppins"
+  },
+  "caption": {
+    "size_pct": 3.4,
+    "color": "#14121F",
+    "highlight_color": "#6D28D9",
+    "box_color": "#FFFFFF",
+    "box_opacity": 0.94,
+    "outline_color": "#FFFFFF",
+    "words_per_page": 4,
+    "center_y_pct": 58
+  },
+  "emphasis": {
+    "color": "#6D28D9",
+    "outline_color": "#FFFFFF",
+    "size_pct": 6.0
+  },
+  "rhythm": {
+    "target_cuts_per_minute": 18,
+    "punch_in_zoom": 1.1
+  },
+  "transition": {
+    "type": "zoom",
+    "ms": 160
+  }
+}

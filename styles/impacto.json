@@ -1,0 +1,37 @@
+{
+  "name": "impacto",
+  "font": {
+    "file": "Montserrat-ExtraBold.ttf",
+    "family": "Montserrat ExtraBold"
+  },
+  "caption": {
+    "size_pct": 4.0,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD21F",
+    "outline_color": "#000000",
+    "outline_pct": 0.32,
+    "words_per_page": 3,
+    "center_y_pct": 58
+  },
+  "emphasis": {
+    "color": "#FFD21F",
+    "outline_color": "#000000",
+    "duration_s": 1.2
+  },
+  "rhythm": {
+    "target_cuts_per_minute": 24,
+    "punch_in_zoom": 1.17,
+    "punch_in_ms": 180,
+    "drift_zoom": 0.05
+  },
+  "transition": {
+    "type": "zoom",
+    "ms": 200
+  },
+  "hook": {
+    "seconds": 2.6
+  },
+  "motion": {
+    "enabled": true
+  }
+}

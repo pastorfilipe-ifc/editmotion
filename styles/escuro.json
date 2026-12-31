@@ -1,0 +1,28 @@
+{
+  "name": "escuro",
+  "font": {
+    "file": "Montserrat-ExtraBold.ttf",
+    "family": "Montserrat ExtraBold"
+  },
+  "caption": {
+    "size_pct": 3.8,
+    "color": "#FFFFFF",
+    "highlight_color": "#C8F52A",
+    "outline_color": "#000000",
+    "outline_pct": 0.3,
+    "words_per_page": 3,
+    "center_y_pct": 58
+  },
+  "emphasis": {
+    "color": "#C8F52A",
+    "outline_color": "#000000",
+    "size_pct": 6.5
+  },
+  "rhythm": {
+    "target_cuts_per_minute": 22,
+    "punch_in_zoom": 1.14
+  },
+  "transition": {
+    "type": "cut"
+  }
+}
