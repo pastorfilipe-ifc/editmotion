@@ -20,3 +20,6 @@ models/*
 rules/historico/
 profiles/*.json
 !profiles/.gitkeep
+
+!docs/demo.mp4
+!docs/demo-poster.jpg
