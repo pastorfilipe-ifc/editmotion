@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EditMotion, cortes verticais de fala com IA, open source</title>
+<meta name="description" content="EditMotion transforma vídeos longos de fala em cortes verticais com legenda palavra por palavra, motion design e portão de qualidade. Open source, local, MIT.">
+<style>
+:root{--bg:#0e0d14;--panel:#17151f;--ink:#f4f2ea;--muted:#b9b4c7;--accent:#c8f52a;--accent2:#8b5cf6;--line:#2a2738}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--accent)}
+nav a{color:var(--muted);margin-left:18px;font-size:15px}
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;background:var(--accent);color:#14121f}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.phone{aspect-ratio:9/16;max-height:560px;margin:0 auto;width:min(300px,80vw);background:linear-gradient(160deg,#241f3a,#12101c 60%);border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hook{align-self:flex-start;background:var(--accent);color:#14121f;font-weight:900;padding:6px 12px;border-radius:8px;font-size:14px;margin-bottom:auto}
+.cap{font-size:26px;font-weight:900;line-height:1.25;text-transform:uppercase}
+.cap b{color:var(--accent)}
+.bar{height:5px;background:#332f47;border-radius:99px;margin-top:18px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:var(--accent)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.8px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--muted);font-size:15px}
+.step b{color:var(--ink);display:block;margin-bottom:6px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:800;margin-bottom:10px}
+pre{background:#0a0910;border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto;font-size:14px;color:#d8f7a0}
+.muted{color:var(--muted)}footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Edit<span>Motion</span></div>
+  <nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#ia">IA e inferência</a><a href="https://github.com/pastorfilipe-ifc/editmotion">GitHub</a></nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Do vídeo longo ao corte vertical, <em>na palavra falada</em>.</h1>
+    <p class="lead">EditMotion é um editor open source e local que transforma sermões, aulas e palestras em cortes verticais prontos: transcreve palavra por palavra, corta pausas e hesitações, legenda em sincronia com a voz, anima as palavras de ênfase e só entrega o que passa no portão de qualidade.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/pastorfilipe-ifc/editmotion">Ver no GitHub</a>
+      <a class="btn ghost" href="#como">Como funciona</a>
+    </div>
+    <p class="muted" lang="en">English: EditMotion is an open-source, local-first, AI-assisted editor that turns long spoken videos into vertical short-form cuts with word-synced captions, motion design and a quality gate.</p>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="hook">A GRAÇA NÃO ESPERA</div>
+    <div class="cap">a graça <b>não espera</b> você ficar pronto</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<section id="problema">
+  <h2>O problema</h2>
+  <p class="muted" style="max-width:46em">Um vídeo de fala de 40 minutos guarda dezenas de cortes bons, mas editar cada um à mão leva horas. Ferramentas automáticas genéricas cortam no meio da frase e legendam fora de sincronia. No EditMotion, cada decisão de corte, legenda e animação nasce de um timestamp de palavra e pode ser aprovada num plano legível antes do render.</p>
+</section>
+
+<section id="como">
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="step"><b>Transcreve</b>Whisper local, palavra por palavra, em duas passadas para não perder hesitações.</div>
+    <div class="step"><b>Planeja</b>Cortes propostos com dúvidas listadas. Você aprova o plano antes do render.</div>
+    <div class="step"><b>Legenda e anima</b>Legenda sincronizada e motion design sobre a palavra falada.</div>
+    <div class="step"><b>Reenquadra</b>9:16 seguindo o rosto, com caminho de câmera suave.</div>
+    <div class="step"><b>Confere</b>Portão de qualidade ouve e olha o resultado antes de entregar.</div>
+  </div>
+  <pre>python3 scripts/setup_env.py
+python3 scripts/edit_reel.py meu-video.mp4 --plan-only
+python3 scripts/edit_reel.py meu-video.mp4 --style impacto</pre>
+</section>
+
+<section id="recursos">
+  <h2>Recursos</h2>
+  <div class="grid">
+    <div class="card"><h3>Corte de fala</h3><p>Pausas, hesitações e retomadas cortadas com aprovação humana das dúvidas.</p></div>
+    <div class="card"><h3>Legenda viva</h3><p>Palavra por palavra, destaque na palavra falada, regras de leitura e contraste.</p></div>
+    <div class="card"><h3>Motion design</h3><p>Títulos, palavras gigantes, cartelas e quadros que nascem na fala.</p></div>
+    <div class="card"><h3>Estilos e receitas</h3><p>Presets prontos e receitas visuais por tema, ou perfil medido de uma referência.</p></div>
+    <div class="card"><h3>Local e privado</h3><p>Nenhum vídeo sai da máquina. Transcrição em CPU, render com ffmpeg.</p></div>
+    <div class="card"><h3>Lote e capa</h3><p>Pastas inteiras de vídeos e capa automática ao lado de cada MP4.</p></div>
+  </div>
+</section>
+
+<section id="ia">
+  <h2>IA e inferência</h2>
+  <p class="muted" style="max-width:46em">Hoje a IA roda local: transcrição, detecção de rosto e OCR opcional. O próximo passo é uma camada de inferência LLM para as decisões editoriais: selecionar os melhores cortes de um vídeo longo, propor títulos e ganchos, revisar legendas e nomes próprios e classificar o tema da fala. Desenhada para APIs compatíveis com OpenAI e Anthropic e modelos abertos como DeepSeek, GLM e Kimi, enviando só texto de transcrição quando o usuário autorizar.</p>
+  <p class="muted" lang="en" style="max-width:46em">Compute plan: LLM-assisted cut selection, titles, caption review and theme classification over open models through an OpenAI/Anthropic-compatible API, with human approval in the edit plan.</p>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap</h2>
+  <div class="grid">
+    <div class="card"><h3>Seleção com LLM</h3><p>Melhores cortes de um vídeo longo, aprovados no plano.</p></div>
+    <div class="card"><h3>Títulos e ganchos</h3><p>Gerados por modelo aberto via API compatível.</p></div>
+    <div class="card"><h3>Interface local</h3><p>Aprovar planos sem linha de comando.</p></div>
+    <div class="card"><h3>Pacote instalável</h3><p>Instalação simples e testes públicos de regressão visual.</p></div>
+  </div>
+</section>
+
+<footer>
+  EditMotion é open source sob licença MIT.
+  <a href="https://github.com/pastorfilipe-ifc/editmotion">github.com/pastorfilipe-ifc/editmotion</a>
+</footer>
+</div>
+</body>
+</html>
