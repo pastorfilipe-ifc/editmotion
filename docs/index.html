@@ -20,8 +20,11 @@ h1 em{font-style:normal;color:var(--accent)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;background:var(--accent);color:#14121f}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.phone{aspect-ratio:9/16;max-height:560px;margin:0 auto;width:min(300px,80vw);background:linear-gradient(160deg,#241f3a,#12101c 60%);border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.hook{align-self:flex-start;background:var(--accent);color:#14121f;font-weight:900;padding:6px 12px;border-radius:8px;font-size:14px;margin-bottom:auto}
+.phone{aspect-ratio:9/16;max-height:560px;margin:0 auto;width:min(300px,80vw);background:linear-gradient(160deg,#241f3a,#12101c 60%);border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;position:relative}
+.hook{align-self:flex-start;background:var(--accent);color:#14121f;font-weight:900;padding:6px 12px;border-radius:8px;font-size:14px;position:relative;z-index:2}
+.stage{flex:1;display:flex;align-items:flex-end;justify-content:center;margin:8px -22px 0;position:relative;z-index:1}
+.stage svg{width:100%;height:100%;display:block}
+.cap,.bar{position:relative;z-index:2;background:rgba(10,9,16,.72);border-radius:12px;padding:10px 12px}
 .cap{font-size:26px;font-weight:900;line-height:1.25;text-transform:uppercase}
 .cap b{color:var(--accent)}
 .bar{height:5px;background:#332f47;border-radius:99px;margin-top:18px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:var(--accent)}
@@ -60,6 +63,24 @@ pre{background:#0a0910;border:1px solid var(--line);border-radius:14px;padding:1
   </div>
   <div class="phone" aria-hidden="true">
     <div class="hook">A GRAÇA NÃO ESPERA</div>
+    <div class="stage">
+      <svg viewBox="0 0 300 360" role="img" aria-label="Orador sintético no palco">
+        <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="beam2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f52a" stop-opacity=".45"/><stop offset="1" stop-color="#c8f52a" stop-opacity="0"/></linearGradient></defs>
+        <g opacity=".8"><rect x="18" y="18" width="26" height="92" rx="8" fill="#8b5cf6"/><rect x="58" y="18" width="26" height="70" rx="8" fill="#c8f52a"/><rect x="98" y="18" width="26" height="104" rx="8" fill="#8b5cf6"/><rect x="176" y="18" width="26" height="104" rx="8" fill="#c8f52a"/><rect x="216" y="18" width="26" height="70" rx="8" fill="#8b5cf6"/><rect x="256" y="18" width="26" height="92" rx="8" fill="#c8f52a"/></g>
+        <polygon points="35,0 118,300 170,300" fill="url(#beam)"/><polygon points="265,0 182,300 130,300" fill="url(#beam2)"/>
+        <ellipse cx="150" cy="326" rx="132" ry="30" fill="#342a56"/><ellipse cx="150" cy="320" rx="98" ry="22" fill="#483a70"/>
+        <path d="M92 196 L38 142" stroke="#1f233a" stroke-width="30" stroke-linecap="round"/><circle cx="32" cy="136" r="17" fill="#e0ac8a"/>
+        <path d="M208 202 L248 258" stroke="#1f233a" stroke-width="30" stroke-linecap="round"/><circle cx="252" cy="264" r="17" fill="#e0ac8a"/>
+        <rect x="82" y="178" width="136" height="150" rx="38" fill="#1f233a"/>
+        <polygon points="124,180 176,180 150,252" fill="#f0f0eb"/><polygon points="141,192 159,192 155,268 145,268" fill="#8b5cf6"/>
+        <circle cx="150" cy="126" r="48" fill="#e0ac8a"/><path d="M102 122a48 48 0 0 1 96 0z" fill="#261e1c"/>
+        <circle cx="132" cy="128" r="5" fill="#231c19"/><circle cx="168" cy="128" r="5" fill="#231c19"/>
+        <path d="M132 148q18 14 36 0" stroke="#784637" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M248 258 L214 164" stroke="#0f0f14" stroke-width="9" stroke-linecap="round"/><circle cx="208" cy="148" r="22" fill="#14141c" stroke="#c8f52a" stroke-width="4"/>
+        <g fill="#0a0910"><circle cx="24" cy="338" r="17"/><circle cx="72" cy="346" r="17"/><circle cx="120" cy="338" r="17"/><circle cx="180" cy="338" r="17"/><circle cx="228" cy="346" r="17"/><circle cx="276" cy="338" r="17"/></g>
+      </svg>
+    </div>
     <div class="cap">a graça <b>não espera</b> você ficar pronto</div>
     <div class="bar"><i></i></div>
   </div>
